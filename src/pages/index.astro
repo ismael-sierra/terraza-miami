@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import Gallery from "../components/Gallery.astro";
 import Lightbox from "../components/Lightbox.astro";
 import OpeningHours from "../components/OpeningHours.astro";
+import ProximoEvento from "../components/ProximoEvento.astro";
 import { negocio } from "../data/negocio";
 import { destacados, formatearPrecio } from "../data/carta";
 
@@ -94,6 +95,9 @@ const galeria = [
         </div>
       </div>
     </section>
+
+    <!-- PRÓXIMO EVENTO (solo si hay alguno por llegar) -->
+    <ProximoEvento />
 
     <!-- QUÉ OFRECEMOS -->
 

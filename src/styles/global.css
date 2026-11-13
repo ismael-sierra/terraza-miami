@@ -645,6 +645,49 @@ h3,
 }
 
 /* =========================================================
+   HOME - PRÓXIMO EVENTO
+   ========================================================= */
+
+.next-event[hidden] {
+  display: none;
+}
+
+.next-event-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.next-event-image {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.next-event-image img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.35s ease;
+}
+
+.next-event-image:hover img {
+  transform: scale(1.03);
+}
+
+.next-event-text p:not(.eyebrow) {
+  max-width: 560px;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+.next-event-actions {
+  margin-top: 2rem;
+}
+
+/* =========================================================
    CARTA - PREVISUALIZACIÓN
    ========================================================= */
 
@@ -1589,6 +1632,16 @@ address {
 
   .news-detail-cta {
     padding: 2rem;
+  }
+
+  /* Próximo evento */
+  .next-event-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .next-event-image {
+    max-width: 340px;
   }
 
   /* Oferta */

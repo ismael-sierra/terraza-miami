@@ -6,7 +6,11 @@ import Footer from "../../components/Footer.astro";
 import Gallery from "../../components/Gallery.astro";
 import Lightbox from "../../components/Lightbox.astro";
 import { negocio } from "../../data/negocio";
-import { fechaVisible, getNoticiasOrdenadas } from "../../utils/noticias";
+import {
+  fechaEventoIso,
+  fechaVisible,
+  getNoticiasOrdenadas,
+} from "../../utils/noticias";
 
 export async function getStaticPaths() {
   const noticias = await getNoticiasOrdenadas();
@@ -22,7 +26,7 @@ const { data } = noticia;
 const { Content } = await render(noticia);
 
 const evento = data.evento;
-const fechaEvento = evento?.fecha.toISOString().slice(0, 10);
+const fechaEvento = fechaEventoIso(noticia);
 
 // Imagen grande de arriba: el cartel si lo hay; si no, la imagen de la
 // tarjeta, salvo que la noticia ya muestre sus imágenes en galería o programa.
@@ -210,15 +214,10 @@ const eventoJsonLd = evento && {
 </BaseLayout>
 
 <script>
-  // La web es estática, así que se comprueba en el navegador si el evento ya
-  // pasó. Se da por terminado a las 7:00 del día siguiente (hora peninsular).
+  import { eventoTerminado } from "../../utils/evento-terminado";
+
   const aviso = document.querySelector<HTMLElement>("[data-fecha-evento]");
   const fecha = aviso?.dataset.fechaEvento;
 
-  if (aviso && fecha) {
-    const fin = new Date(`${fecha}T07:00:00+02:00`);
-    fin.setDate(fin.getDate() + 1);
-
-    if (Date.now() > fin.valueOf()) aviso.hidden = false;
-  }
+  if (aviso && fecha && eventoTerminado(fecha)) aviso.hidden = false;
 </script>

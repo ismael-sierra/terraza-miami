@@ -29,3 +29,18 @@ export async function getNoticiasOrdenadas(): Promise<Noticia[]> {
 
   return noticias.sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
 }
+
+// Fecha del evento en formato AAAA-MM-DD, para pasarla al navegador.
+export function fechaEventoIso({ data }: Noticia): string | undefined {
+  return data.evento?.fecha.toISOString().slice(0, 10);
+}
+
+// El evento más cercano que todavía no ha pasado (en el momento de generar la web).
+export async function getProximoEvento(): Promise<Noticia | undefined> {
+  const hoy = new Date().toISOString().slice(0, 10);
+  const noticias = await getCollection("noticias");
+
+  return noticias
+    .filter((noticia) => (fechaEventoIso(noticia) ?? "") >= hoy)
+    .sort((a, b) => a.data.evento!.fecha.valueOf() - b.data.evento!.fecha.valueOf())[0];
+}

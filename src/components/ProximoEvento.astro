@@ -1,0 +1,48 @@
+---
+// Bloque destacado de la portada con el próximo evento de las noticias.
+// Sale solo si hay algún evento por llegar y desaparece cuando ya ha pasado.
+import { fechaEventoIso, fechaVisible, getProximoEvento } from "../utils/noticias";
+
+const evento = await getProximoEvento();
+---
+
+{
+  evento && (
+    <section
+      class="section section-dark next-event"
+      data-fecha-proximo-evento={fechaEventoIso(evento)}
+      aria-labelledby="proximo-evento-titulo"
+    >
+      <div class="container next-event-inner">
+        {evento.data.imagen && (
+          <a class="next-event-image" href={`/noticias/${evento.id}`} tabindex="-1" aria-hidden="true">
+            <img src={evento.data.imagen.src} alt="" loading="lazy" />
+          </a>
+        )}
+
+        <div class="next-event-text">
+          <p class="eyebrow">Próximo evento · {fechaVisible(evento)}</p>
+
+          <h2 id="proximo-evento-titulo">{evento.data.titulo}</h2>
+
+          <p>{evento.data.descripcion}</p>
+
+          <div class="next-event-actions">
+            <a class="button" href={`/noticias/${evento.id}`}>
+              Ver el evento
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import { eventoTerminado } from "../utils/evento-terminado";
+
+  const bloque = document.querySelector<HTMLElement>("[data-fecha-proximo-evento]");
+  const fecha = bloque?.dataset.fechaProximoEvento;
+
+  if (bloque && fecha && eventoTerminado(fecha)) bloque.hidden = true;
+</script>
