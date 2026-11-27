@@ -1,7 +1,7 @@
 ---
-titulo: D’Pineda trae su Piano Show a Terraza Miami
-tituloSeo: D’Pineda Piano Show en Terraza Miami | Sábado 14 de noviembre, 22:00
-descripcion: El pianista y cantautor sevillano D’Pineda, que pasó por las audiciones de Got Talent España, llega a Terraza Miami con su Piano Show el sábado 14 de noviembre a las 22:00. Una noche de música en directo que no te puedes perder en Puebla del Prior.
+titulo: D’Pineda y su Piano Show pasaron por Terraza Miami
+tituloSeo: D’Pineda Piano Show en Terraza Miami | 14 de noviembre de 2026
+descripcion: El sábado 14 de noviembre el pianista y cantautor sevillano D’Pineda, que pasó por las audiciones de Got Talent España, trajo su Piano Show a Terraza Miami. Una noche de piano y voz en directo en Puebla del Prior.
 etiqueta: Eventos · Noviembre 2026
 fecha: 2026-11-13
 imagen:
@@ -33,9 +33,9 @@ evento:
       texto: Toca, canta y compone sus propias canciones como cantautor.
 ---
 
-Hay noches que se recuerdan, y la de este sábado tiene todas las papeletas. **D’Pineda**, el pianista y cantautor sevillano, llega a Terraza Miami con su **Piano Show** el **sábado 14 de noviembre a las 22:00**. 🎹✨
+Hay noches que se recuerdan, y la del **sábado 14 de noviembre** fue una de ellas. **D’Pineda**, el pianista y cantautor sevillano, trajo su **Piano Show** a Terraza Miami para ponerle música en directo a una noche en buena compañía. 🎹✨
 
-Que un artista como él venga a Puebla del Prior es todo un lujo, y no queríamos dejar pasar la ocasión de presentártelo como se merece.
+Que un artista como él viniera a Puebla del Prior fue todo un lujo, y no queríamos dejar pasar la ocasión de contaros quién es.
 
 ## ¿Quién es D’Pineda?
 
@@ -45,6 +45,6 @@ Es una de las caras habituales de **Sissí Piano Bar**, el primer piano bar de S
 
 ## Una noche de piano en buena compañía
 
-Su Piano Show es eso: piano, voz y muchas canciones para cantar, emocionarse y disfrutar sin prisa. El plan perfecto para **reunir a tu gente**, coger sitio pronto y dejar que la música haga el resto. 🫂🎶
+Su Piano Show fue eso: piano, voz y muchas canciones para cantar, emocionarse y disfrutar sin prisa.
 
-No te lo pierdas: **sábado 14 de noviembre, 22:00 h, en Terraza Miami**. ¡Te esperamos!
+Gracias a D’Pineda por venir hasta Puebla del Prior y a todos los que os acercasteis a disfrutarlo con nosotros. ¡Ojalá se repita! 🫂🎶

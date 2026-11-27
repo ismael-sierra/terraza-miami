@@ -65,9 +65,6 @@ galeria:
   - src: /images/halloween-2026-mediodia-11.jpeg
     alt: Comida en las mesas largas de la carpa decorada
     grupo: Mediodía
-  - src: /images/halloween-2026-mediodia-12.jpeg
-    alt: Grupos comiendo en las mesas largas de la carpa
-    grupo: Mediodía
   - src: /images/halloween-2026-mediodia-14.jpeg
     alt: Grupo de amigos posando en su mesa durante la comida
     grupo: Mediodía
