@@ -8,6 +8,7 @@ import Lightbox from "../../components/Lightbox.astro";
 import { negocio } from "../../data/negocio";
 import {
   fechaEventoIso,
+  fechasEventoIso,
   fechaVisible,
   getNoticiasOrdenadas,
 } from "../../utils/noticias";
@@ -27,6 +28,7 @@ const { Content } = await render(noticia);
 
 const evento = data.evento;
 const fechaEvento = fechaEventoIso(noticia);
+const { inicio: inicioEvento, fin: finEvento } = fechasEventoIso(noticia);
 
 // Imagen grande de arriba: el cartel si lo hay; si no, la imagen de la
 // tarjeta, salvo que la noticia ya muestre sus imágenes en galería o programa.
@@ -40,7 +42,8 @@ const eventoJsonLd = evento && {
   "@type": "Event",
   name: data.titulo,
   description: data.descripcion,
-  startDate: fechaEvento,
+  startDate: inicioEvento,
+  endDate: finEvento,
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   image: imagenEvento && new URL(imagenEvento.src, Astro.site).href,

@@ -29,6 +29,8 @@ const noticias = defineCollection({
     evento: z
       .object({
         fecha: z.coerce.date(),
+        // Último día, solo si el evento dura varios días.
+        fechaFin: z.coerce.date().optional(),
         detalles: z.array(z.object({ etiqueta: z.string(), valor: z.string() })),
         destacados: z
           .array(

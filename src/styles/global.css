@@ -1323,10 +1323,11 @@ address {
   cursor: pointer;
 }
 
+/* contain: el cartel se ve entero aunque no sea vertical 9:16. */
 .event-program-poster img {
   width: 100%;
   aspect-ratio: 9 / 16;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.35s ease;
 }
 
