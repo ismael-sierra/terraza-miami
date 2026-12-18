@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import Nieve from "../components/Nieve.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -60,10 +61,29 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <!-- Contenido extra que cada página quiera añadir al head -->
 
     <slot name="head" />
+
+    <!-- Decoración navideña: del 1 de diciembre al 6 de enero, ambos incluidos.
+         Se decide en el navegador (la web es estática) y antes de pintar la página,
+         para que no parpadee. Con ?navidad en la dirección se ve en cualquier fecha. -->
+
+    <script is:inline>
+      (function () {
+        var hoy = new Date();
+        var mes = hoy.getMonth() + 1;
+        var esNavidad = mes === 12 || (mes === 1 && hoy.getDate() <= 6);
+        var forzada = /[?&](navidad|nieve)\b/.test(location.search);
+        if (esNavidad || forzada) document.documentElement.classList.add("navidad");
+      })();
+    </script>
   </head>
 
   <body id="top">
+    <a class="banner-navidad" href="/noticias">
+      🎄 ¡Felices fiestas desde Terraza Miami! <span>Mira nuestros planes navideños →</span>
+    </a>
+
     <slot />
+    <Nieve />
     <a href="#top" class="back-to-top" aria-label="Volver arriba"> ↑ </a>
   </body>
 </html>

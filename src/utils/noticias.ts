@@ -44,7 +44,11 @@ export function fechaVisible({ data }: Noticia): string {
 export async function getNoticiasOrdenadas(): Promise<Noticia[]> {
   const noticias = await getCollection("noticias");
 
-  return noticias.sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+  // Orden cronológico, de la más reciente a la más antigua: los eventos por la
+  // fecha del evento y el resto de noticias por la fecha de publicación.
+  const fechaOrden = ({ data }: Noticia) => (data.evento?.fecha ?? data.fecha).valueOf();
+
+  return noticias.sort((a, b) => fechaOrden(b) - fechaOrden(a));
 }
 
 function iso(fecha: Date): string {

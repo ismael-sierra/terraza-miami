@@ -22,6 +22,14 @@ function estadoEnlace(href: string) {
   <div class="container header-inner">
     <a href="/" class="logo" aria-label="Terraza Miami - Inicio">
       <img src="/images/logo-transparente.png" alt="Terraza Miami" />
+
+      <!-- Gorro de Papá Noel: solo se ve en Navidad (clase "navidad" en <html>) -->
+      <svg class="gorro-navidad" viewBox="0 0 64 52" aria-hidden="true">
+        <path d="M8 40 C14 22 28 6 46 8 C54 9 58 16 60 26 C52 20 44 20 40 24 C34 30 34 38 34 40 Z" fill="#c8102e" />
+        <path d="M8 40 C14 22 28 6 46 8 C40 12 30 22 26 40 Z" fill="#a50d26" opacity="0.6" />
+        <rect x="2" y="36" width="38" height="12" rx="6" fill="#f5f1ea" />
+        <circle cx="59" cy="28" r="5" fill="#f5f1ea" />
+      </svg>
     </a>
 
     <button
@@ -49,6 +57,9 @@ function estadoEnlace(href: string) {
       }
     </nav>
   </div>
+
+  <!-- Guirnalda de luces: solo se ve en Navidad -->
+  <div class="guirnalda" aria-hidden="true"></div>
 </header>
 
 <script>

@@ -55,6 +55,7 @@ const noticias = await getNoticiasOrdenadas();
                       class="news-card-image"
                       src={noticia.data.imagen.src}
                       alt=""
+                      style={noticia.data.imagen.encuadre && `object-position: ${noticia.data.imagen.encuadre}`}
                       loading="lazy"
                     />
                   </a>

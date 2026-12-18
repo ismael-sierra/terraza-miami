@@ -19,7 +19,9 @@ const noticias = defineCollection({
     fecha: z.coerce.date(),
     // Imagen de la tarjeta del listado. Dentro de la noticia solo se muestra
     // si no hay galería ni programa (por ejemplo, el cartel de un evento).
-    imagen: imagen.optional(),
+    // "encuadre" (opcional) elige qué parte se ve en la tarjeta recortada,
+    // por ejemplo "center top" para que salga la parte de arriba.
+    imagen: imagen.extend({ encuadre: z.string().optional() }).optional(),
     // Cartel que se muestra arriba en la noticia, aunque también haya galería.
     cartel: imagen.optional(),
     // Con "grupo" en las fotos, la galería muestra botones para filtrarlas.
