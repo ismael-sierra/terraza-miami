@@ -46,6 +46,8 @@ galeria:
     alt: Dos amigas en una mesa de la carpa
   - src: /images/tarde-buena-2026-17.jpeg
     alt: Tres amigos brindando en la carpa
+  - src: /images/tarde-buena-2026-18.jpeg
+    alt: Chica brindando con su copa junto al árbol de Navidad de la carpa
 evento:
   fecha: 2026-12-24
   detalles:
